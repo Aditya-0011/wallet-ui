@@ -442,7 +442,7 @@ export function Table(props: TransactionsTableProps) {
       <div
         aria-busy={isBusy}
         className={cn(
-          "rounded-xl border border-white/10 bg-neutral-950 shadow-sm transition-opacity",
+          "rounded-xl border border-white/10 bg-neutral-950/20 shadow-sm backdrop-blur transition-opacity",
           isBusy && "opacity-60",
         )}
       >

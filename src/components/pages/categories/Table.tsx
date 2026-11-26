@@ -504,7 +504,7 @@ export function Table({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="rounded-xl border border-white/10 bg-neutral-950 shadow-sm">
+      <div className="rounded-xl border border-white/10 bg-neutral-950/20 shadow-sm backdrop-blur">
         <TableTag>
           <colgroup>
             <col className="w-[10%]" />

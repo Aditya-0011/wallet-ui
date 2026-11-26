@@ -207,7 +207,7 @@ export function Table({ transaction }: HistoryTableProps) {
             No history available for this transaction.
           </div>
         ) : (
-          <div className="overflow-hidden overflow-x-auto rounded-xl border border-white/10 bg-neutral-950 shadow-sm">
+          <div className="overflow-hidden overflow-x-auto rounded-xl border border-white/10 bg-neutral-950/20 shadow-sm backdrop-blur">
             <TableTag className="sm:min-w-150">
               <colgroup>
                 <col className="w-[40%]" />

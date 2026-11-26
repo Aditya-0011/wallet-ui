@@ -84,26 +84,27 @@ export function Summary({ data }: { data: UserSummaryResponse }) {
         <Tabs
           value={tab}
           onValueChange={(val) => setTab(val as "all" | "month" | "week")}
+          className="-mb-3 self-end"
         >
           <TabsList
             variant="line"
-            className="-mb-3 h-auto gap-6 bg-transparent p-0"
+            className="items-end gap-6 bg-transparent p-0 group-data-[orientation=horizontal]/tabs:h-9"
           >
             <TabsTrigger
               value="all"
-              className="text-muted-foreground hover:text-foreground px-0 py-2 font-medium data-active:text-amber-500 data-active:after:bg-amber-500"
+              className="text-muted-foreground hover:text-foreground px-0 py-2 font-medium group-data-[orientation=horizontal]/tabs:after:-bottom-px data-active:text-amber-500 data-active:after:bg-amber-500"
             >
               All
             </TabsTrigger>
             <TabsTrigger
               value="month"
-              className="text-muted-foreground hover:text-foreground px-0 py-2 font-medium data-active:text-amber-500 data-active:after:bg-amber-500"
+              className="text-muted-foreground hover:text-foreground px-0 py-2 font-medium group-data-[orientation=horizontal]/tabs:after:-bottom-px data-active:text-amber-500 data-active:after:bg-amber-500"
             >
               This Month
             </TabsTrigger>
             <TabsTrigger
               value="week"
-              className="text-muted-foreground hover:text-foreground px-0 py-2 font-medium data-active:text-amber-500 data-active:after:bg-amber-500"
+              className="text-muted-foreground hover:text-foreground px-0 py-2 font-medium group-data-[orientation=horizontal]/tabs:after:-bottom-px data-active:text-amber-500 data-active:after:bg-amber-500"
             >
               This Week
             </TabsTrigger>
@@ -112,7 +113,7 @@ export function Summary({ data }: { data: UserSummaryResponse }) {
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <Card className="group border-emerald-900/60 bg-emerald-950/10 shadow-sm ring ring-emerald-500/10 transition-shadow hover:ring-emerald-500/30">
+        <Card className="group border-emerald-900/60 bg-emerald-950/10 shadow-sm ring ring-emerald-500/10 backdrop-blur transition-shadow hover:ring-emerald-500/30">
           <CardContent className="flex flex-col gap-5 p-5">
             <div className="flex items-center justify-between text-emerald-500">
               <span className="text-sm font-medium">Income</span>
@@ -124,7 +125,7 @@ export function Summary({ data }: { data: UserSummaryResponse }) {
           </CardContent>
         </Card>
 
-        <Card className="group border-rose-900/60 bg-rose-950/10 shadow-sm ring ring-rose-500/10 transition-shadow hover:ring-rose-500/30">
+        <Card className="group border-rose-900/60 bg-rose-950/10 shadow-sm ring ring-rose-500/10 backdrop-blur transition-shadow hover:ring-rose-500/30">
           <CardContent className="flex flex-col gap-5 p-5">
             <div className="flex items-center justify-between text-rose-500">
               <span className="text-sm font-medium">Expense</span>
@@ -138,7 +139,7 @@ export function Summary({ data }: { data: UserSummaryResponse }) {
 
         <Card
           className={cn(
-            "group shadow-sm ring transition-shadow",
+            "group shadow-sm ring backdrop-blur transition-shadow",
             savingsColors.card,
           )}
         >
