@@ -1,6 +1,6 @@
 # Wallet UI
 
-The financial dashboard for the platform.
+The personal income and expense tracker for the platform.
 
 [![React Version](https://img.shields.io/badge/React-19.3-61DAFB?style=flat-square&logo=react)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-Build-646CFF?style=flat-square&logo=vite)](https://vitejs.dev/)
@@ -8,7 +8,7 @@ The financial dashboard for the platform.
 
 ## Overview
 
-The wallet UI acts as the financial dashboard interface for the platform. It talks to the `wallet` gRPC backend through the API gateway to record income and expenses, organise them into categories, review edit history, and export transactions.
+The wallet UI is the personal income and expense tracker for the platform. It talks to the `wallet` gRPC backend through the API gateway to record income and expenses, organise them into categories, review edit history, and export transactions.
 
 ## Architecture
 
