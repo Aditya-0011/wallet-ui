@@ -1,6 +1,7 @@
 import { Delete } from "@/components/pages/Delete";
 import { Form } from "@/components/pages/categories/Form";
 import { Button } from "@/components/ui/button";
+import { IconTooltip } from "@/components/IconTooltip";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -110,7 +111,7 @@ function NameHeader<TValue>({
       <Input
         autoFocus
         aria-label="Filter categories by name"
-        placeholder="Filter name..."
+        placeholder="Filter name…"
         value={localValue}
         onChange={(e) => {
           setLocalValue(e.target.value);
@@ -274,7 +275,9 @@ const columns = helper.columns([
   helper.accessor("icon", {
     header: () => <span className="md:pl-2">Icon</span>,
     cell: ({ row }) => (
-      <div className="text-xl md:pl-2">{row.getValue("icon")}</div>
+      <div className="text-xl wrap-anywhere whitespace-normal md:pl-2">
+        {row.getValue("icon")}
+      </div>
     ),
   }),
   helper.accessor("name", {
@@ -327,18 +330,19 @@ const columns = helper.columns([
             <span>Created</span>
             <ArrowUpDown className="text-muted-foreground ml-1.5 h-3.5 w-3.5" />
           </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="text-muted-foreground hover:text-foreground h-7 w-7 transition-colors hover:bg-white/10"
-            onClick={() =>
-              table.setColumnVisibility({ createdAt: false, updatedAt: true })
-            }
-            title="Switch to Updated"
-            aria-label="Show updated date instead"
-          >
-            <ArrowRightLeft size={14} aria-hidden="true" />
-          </Button>
+          <IconTooltip label="Switch to Updated">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="text-muted-foreground hover:text-foreground h-7 w-7 transition-colors hover:bg-white/10"
+              onClick={() =>
+                table.setColumnVisibility({ createdAt: false, updatedAt: true })
+              }
+              aria-label="Show updated date instead"
+            >
+              <ArrowRightLeft size={14} aria-hidden="true" />
+            </Button>
+          </IconTooltip>
         </div>
       );
     },
@@ -366,18 +370,19 @@ const columns = helper.columns([
             <span>Updated</span>
             <ArrowUpDown className="ml-1.5 h-3.5 w-3.5 text-amber-500/70" />
           </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-7 w-7 text-amber-500 transition-colors hover:bg-white/10 hover:text-amber-400"
-            onClick={() =>
-              table.setColumnVisibility({ createdAt: true, updatedAt: false })
-            }
-            title="Switch to Created"
-            aria-label="Show created date instead"
-          >
-            <ArrowRightLeft size={14} aria-hidden="true" />
-          </Button>
+          <IconTooltip label="Switch to Created">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-7 w-7 text-amber-500 transition-colors hover:bg-white/10 hover:text-amber-400"
+              onClick={() =>
+                table.setColumnVisibility({ createdAt: true, updatedAt: false })
+              }
+              aria-label="Show created date instead"
+            >
+              <ArrowRightLeft size={14} aria-hidden="true" />
+            </Button>
+          </IconTooltip>
         </div>
       );
     },
@@ -410,7 +415,7 @@ const columns = helper.columns([
     cell: ({ row, table }) => {
       const meta = table.options.meta!;
       return (
-        <div className="flex justify-end gap-1 md:pr-2 pointer-coarse:gap-2">
+        <div className="flex justify-end gap-1 max-md:flex-wrap md:pr-2 pointer-coarse:gap-2">
           <Form
             data={row.original}
             isUpdating={meta.isUpdating}
@@ -507,11 +512,11 @@ export function Table({
       <div className="rounded-xl border border-white/10 bg-neutral-950/20 shadow-sm backdrop-blur">
         <TableTag>
           <colgroup>
-            <col className="w-[10%]" />
-            <col className="w-[30%]" />
-            <col className="w-[20%]" />
-            <col className="hidden w-[20%] md:table-column" />
-            <col className="w-[20%]" />
+            <col className="md:w-[10%]" />
+            <col className="md:w-[30%]" />
+            <col className="md:w-[20%]" />
+            <col className="hidden md:table-column md:w-[20%]" />
+            <col className="md:w-[20%]" />
           </colgroup>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (

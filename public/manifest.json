@@ -1,7 +1,7 @@
 {
   "name": "Wallet",
   "short_name": "Wallet",
-  "description": "Finance ledger",
+  "description": "Income and expense tracker",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0a0a0a",

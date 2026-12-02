@@ -2,11 +2,19 @@ import babel from "@rolldown/plugin-babel";
 import tailwindcss from "@tailwindcss/vite";
 import react, { reactCompilerPreset } from "@vitejs/plugin-react";
 import path from "node:path";
-import { defineConfig } from "vite";
+import { createLogger, defineConfig, loadEnv } from "vite";
+
+import { checkEnv } from "./env.config.ts";
 
 // https://vite.dev/config/
-export default defineConfig(({ command }) => {
+export default defineConfig(({ command, mode }) => {
   const isDev = command === "serve";
+  const { errors } = checkEnv(loadEnv(mode, process.cwd(), "VITE_"));
+  if (errors.length > 0) {
+    const message = `Invalid environment variables:\n  - ${errors.join("\n  - ")}`;
+    if (command === "build") throw new Error(message);
+    createLogger().warn(message);
+  }
   return {
     plugins: [
       tailwindcss(),

@@ -79,7 +79,7 @@ export function DateRangePicker({
         }
       />
       <PopoverContent
-        className="border-input max-h-[calc(100dvh-4rem)] w-auto overflow-y-auto rounded-md border bg-neutral-950 p-0 shadow-md"
+        className="border-input max-h-[min(calc(100dvh-4rem),var(--available-height))] w-auto overflow-y-auto rounded-md border bg-neutral-950 p-0 shadow-md"
         align="start"
       >
         <div className="grid grid-cols-2 gap-2 border-b border-white/10 p-2 sm:flex sm:flex-row">

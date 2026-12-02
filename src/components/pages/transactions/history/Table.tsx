@@ -2,6 +2,7 @@ import { isNotFoundError, useDataQuery } from "@/api/handler";
 import { Error } from "@/components/Error";
 import { Loading } from "@/components/Loading";
 import { Button } from "@/components/ui/button";
+import { IconTooltip } from "@/components/IconTooltip";
 import {
   Dialog,
   DialogClose,
@@ -35,7 +36,7 @@ import {
   tableFeatures,
   useTable,
 } from "@tanstack/react-table";
-import { History } from "lucide-react";
+import { History, X } from "lucide-react";
 import { useState } from "react";
 
 const features = tableFeatures({ columnVisibilityFeature });
@@ -54,7 +55,7 @@ function CategoryLabel({
   return (
     <>
       <span>{category.icon}</span>
-      <span>{category.name}</span>
+      <span className="min-w-0 wrap-anywhere">{category.name}</span>
     </>
   );
 }
@@ -81,10 +82,10 @@ const columns = helper.columns([
               <span className="text-muted-foreground w-24 shrink-0">
                 Category:
               </span>
-              <span className="flex shrink-0 items-center gap-1 line-through decoration-rose-500/50">
+              <span className="flex min-w-0 items-center gap-1 line-through decoration-rose-500/50">
                 <CategoryLabel category={h.previous_category} />
               </span>
-              <span className="flex shrink-0 items-center gap-1 text-amber-500">
+              <span className="flex min-w-0 items-center gap-1 text-amber-500">
                 <CategoryLabel category={h.current_category} />
               </span>
             </div>
@@ -166,19 +167,20 @@ export function Table({ transaction }: HistoryTableProps) {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger
-        render={
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            className="rounded-md text-amber-500 hover:bg-amber-500/10 hover:text-amber-400 hover:ring hover:ring-amber-500/50"
-            title="View History"
-            aria-label={`View edit history of ${transaction.description}`}
-          />
-        }
-      >
-        <History size={16} aria-hidden="true" />
-      </DialogTrigger>
+      <IconTooltip label="View History">
+        <DialogTrigger
+          render={
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              className="rounded-md text-amber-500 hover:bg-amber-500/10 hover:text-amber-400 hover:ring hover:ring-amber-500/50"
+              aria-label={`View edit history of ${transaction.description}`}
+            />
+          }
+        >
+          <History size={16} aria-hidden="true" />
+        </DialogTrigger>
+      </IconTooltip>
       <DialogContent
         className="border border-white bg-neutral-950 sm:max-w-3xl"
         showCloseButton={false}
@@ -266,7 +268,12 @@ export function Table({ transaction }: HistoryTableProps) {
         <DialogFooter>
           <DialogClose
             render={
-              <Button variant="outline" size="default" className="rounded-md">
+              <Button
+                variant="outline"
+                size="default"
+                className="flex items-center gap-1.5 rounded-md"
+              >
+                <X className="size-4" aria-hidden="true" />
                 Close
               </Button>
             }

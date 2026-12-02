@@ -27,7 +27,8 @@ This section explains the technologies and physical layout of the wallet UI.
 - `src/`: React component source code
 - `index.html`: Application entrypoint template
 - `package.json`: Dependencies and scripts
-- `vite.config.ts`: Vite configuration
+- `vite.config.ts`: Vite configuration; fails the build when a required variable is missing or invalid
+- `env.config.ts`: Required environment variables and their check, shared by `vite.config.ts` and `src/lib/env.ts`
 
 ## Features
 

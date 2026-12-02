@@ -39,7 +39,7 @@ export function Error({ content, onRetry, onReset }: ErrorProps) {
         </Button>
         {onReset && (
           <Button variant="outline" onClick={onReset}>
-            Reset filters
+            Reset Filters
           </Button>
         )}
       </div>

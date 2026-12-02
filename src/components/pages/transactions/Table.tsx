@@ -1,5 +1,6 @@
 import { Delete } from "@/components/pages/Delete";
 import { Button } from "@/components/ui/button";
+import { IconTooltip } from "@/components/IconTooltip";
 import {
   TableBody,
   TableCell,
@@ -204,7 +205,7 @@ const columns = helper.columns([
           render={
             <div className="flex items-center justify-center gap-2">
               <span className="text-lg">{row.original.category.icon}</span>
-              <span className="hidden md:inline">
+              <span className="hidden whitespace-normal md:inline">
                 {row.original.category.name}
               </span>
             </div>
@@ -226,22 +227,23 @@ const columns = helper.columns([
             label="Created"
             meta={table.options.meta as TransactionsTableMeta | undefined}
           />
-          <Button
-            variant="ghost"
-            size="icon"
-            className="text-muted-foreground hover:text-foreground h-7 w-7 transition-colors hover:bg-white/10"
-            title="Switch to Updated"
-            aria-label="Show updated date instead"
-            onClick={() =>
-              table.setColumnVisibility((prev) => ({
-                ...prev,
-                createdAt: false,
-                updatedAt: true,
-              }))
-            }
-          >
-            <ArrowRightLeft size={14} aria-hidden="true" />
-          </Button>
+          <IconTooltip label="Switch to Updated">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="text-muted-foreground hover:text-foreground h-7 w-7 transition-colors hover:bg-white/10"
+              aria-label="Show updated date instead"
+              onClick={() =>
+                table.setColumnVisibility((prev) => ({
+                  ...prev,
+                  createdAt: false,
+                  updatedAt: true,
+                }))
+              }
+            >
+              <ArrowRightLeft size={14} aria-hidden="true" />
+            </Button>
+          </IconTooltip>
         </div>
       );
     },
@@ -266,22 +268,23 @@ const columns = helper.columns([
             meta={table.options.meta as TransactionsTableMeta | undefined}
             className="text-amber-500 hover:text-amber-400"
           />
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-7 w-7 text-amber-500/70 transition-colors hover:bg-white/10 hover:text-amber-500"
-            title="Switch to Created"
-            aria-label="Show created date instead"
-            onClick={() =>
-              table.setColumnVisibility((prev) => ({
-                ...prev,
-                createdAt: true,
-                updatedAt: false,
-              }))
-            }
-          >
-            <ArrowRightLeft size={14} aria-hidden="true" />
-          </Button>
+          <IconTooltip label="Switch to Created">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-7 w-7 text-amber-500/70 transition-colors hover:bg-white/10 hover:text-amber-500"
+              aria-label="Show created date instead"
+              onClick={() =>
+                table.setColumnVisibility((prev) => ({
+                  ...prev,
+                  createdAt: true,
+                  updatedAt: false,
+                }))
+              }
+            >
+              <ArrowRightLeft size={14} aria-hidden="true" />
+            </Button>
+          </IconTooltip>
         </div>
       );
     },
@@ -321,7 +324,7 @@ const columns = helper.columns([
       const isUpdatedAtVisible = table.getColumn("updatedAt")?.getIsVisible();
 
       return (
-        <div className="flex items-center justify-end gap-1 pr-1 md:gap-2 md:pr-4 pointer-coarse:gap-2">
+        <div className="flex items-center justify-end gap-1 pr-1 max-lg:flex-wrap md:gap-2 md:pr-4 pointer-coarse:gap-2">
           {isUpdated && (
             <div className={cn(!isUpdatedAtVisible && "md:hidden")}>
               <HistoryTable transaction={row.original} />
@@ -448,8 +451,8 @@ export function Table(props: TransactionsTableProps) {
       >
         <TableTag>
           <colgroup>
-            <col className={isReadonly ? "w-[30%]" : "w-[30%]"} />
-            <col className={isReadonly ? "w-[20%]" : "w-[15%]"} />
+            <col className={isReadonly ? "md:w-[30%]" : "md:w-[30%]"} />
+            <col className={isReadonly ? "md:w-[20%]" : "md:w-[15%]"} />
             <col
               className={cn(
                 "hidden md:table-column",
@@ -462,7 +465,7 @@ export function Table(props: TransactionsTableProps) {
                 isReadonly ? "w-[25%]" : "w-[20%]",
               )}
             />
-            {!isReadonly && <col className="w-[15%]" />}
+            {!isReadonly && <col className="md:w-[15%]" />}
           </colgroup>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -530,7 +533,7 @@ export function Table(props: TransactionsTableProps) {
                   className="h-24 text-center"
                 >
                   {props.isLoading
-                    ? "Loading..."
+                    ? "Loading…"
                     : backendPage > 1
                       ? "No more transactions."
                       : "No transactions found."}

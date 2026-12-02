@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { IconTooltip } from "@/components/IconTooltip";
 import {
   Dialog,
   DialogClose,
@@ -111,29 +112,31 @@ export function Form({
         }
       }}
     >
-      <DialogTrigger
-        render={
-          data ? (
-            <Button
-              aria-label={`Edit ${data.description}`}
-              variant="ghost"
-              size="icon-sm"
-              className="rounded-md text-amber-500 hover:bg-amber-500/10 hover:text-amber-600 hover:ring hover:ring-amber-500"
-            />
+      <IconTooltip label={data ? "Edit Transaction" : undefined}>
+        <DialogTrigger
+          render={
+            data ? (
+              <Button
+                aria-label={`Edit ${data.description}`}
+                variant="ghost"
+                size="icon-sm"
+                className="rounded-md text-amber-500 hover:bg-amber-500/10 hover:text-amber-600 hover:ring hover:ring-amber-500"
+              />
+            ) : (
+              <Button className="flex items-center gap-1.5 rounded-md bg-amber-500 hover:bg-neutral-950 hover:text-amber-500 hover:ring hover:ring-amber-500" />
+            )
+          }
+        >
+          {data ? (
+            <Edit2 aria-hidden="true" />
           ) : (
-            <Button className="flex items-center gap-1.5 rounded-md bg-amber-500 hover:bg-neutral-950 hover:text-amber-500 hover:ring hover:ring-amber-500" />
-          )
-        }
-      >
-        {data ? (
-          <Edit2 aria-hidden="true" />
-        ) : (
-          <>
-            <Plus aria-hidden="true" />
-            Add
-          </>
-        )}
-      </DialogTrigger>
+            <>
+              <Plus aria-hidden="true" />
+              Add
+            </>
+          )}
+        </DialogTrigger>
+      </IconTooltip>
       <DialogContent
         className="border border-white bg-neutral-950"
         showCloseButton={false}
@@ -330,7 +333,7 @@ export function Form({
                     onClick={() => reset()}
                     className="flex items-center gap-1.5 rounded-md"
                   >
-                    <X className="size-4" />
+                    <X className="size-4" aria-hidden="true" />
                     Cancel
                   </Button>
                 }
@@ -340,8 +343,8 @@ export function Form({
                 disabled={isCreating || isUpdating}
                 className="flex items-center gap-1.5 rounded-md bg-neutral-950 text-amber-500 hover:bg-amber-500/10 hover:text-amber-600 hover:inset-ring hover:ring-amber-500"
               >
-                <Save className="size-4" />
-                Save
+                <Save className="size-4" aria-hidden="true" />
+                {isCreating || isUpdating ? "Saving…" : "Save"}
               </Button>
             </Field>
           </DialogFooter>

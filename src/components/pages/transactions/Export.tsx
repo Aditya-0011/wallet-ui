@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Download } from "lucide-react";
+import { Download, X } from "lucide-react";
 import { type DateRange } from "react-day-picker";
 import { toast } from "sonner";
 
@@ -111,7 +111,12 @@ export function Export() {
           <Field orientation="horizontal" className="justify-end">
             <DialogClose
               render={
-                <Button variant="outline" size="default" className="rounded-md">
+                <Button
+                  variant="outline"
+                  size="default"
+                  className="flex items-center gap-1.5 rounded-md"
+                >
+                  <X className="size-4" aria-hidden="true" />
                   Cancel
                 </Button>
               }
@@ -119,9 +124,10 @@ export function Export() {
             <Button
               disabled={isExporting}
               onClick={handleExport}
-              className="rounded-md bg-neutral-950 text-amber-500 hover:bg-amber-500/10 hover:text-amber-600 hover:inset-ring hover:ring-amber-500"
+              className="flex items-center gap-1.5 rounded-md bg-neutral-950 text-amber-500 hover:bg-amber-500/10 hover:text-amber-600 hover:inset-ring hover:ring-amber-500"
             >
-              {isExporting ? "Exporting..." : "Download"}
+              <Download className="size-4" aria-hidden="true" />
+              {isExporting ? "Exporting…" : "Download"}
             </Button>
           </Field>
         </DialogFooter>

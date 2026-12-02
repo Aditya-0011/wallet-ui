@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { IconTooltip } from "@/components/IconTooltip";
 import {
   Dialog,
   DialogClose,
@@ -132,28 +133,30 @@ export function Form({ data, isCreating, isUpdating, submit }: FormProps) {
         }
       }}
     >
-      <DialogTrigger
-        render={
-          data ? (
-            <Button
-              aria-label={`Edit ${data.name}`}
-              variant="ghost"
-              size="icon-sm"
-              className="rounded-md text-amber-500 hover:bg-amber-500/10 hover:text-amber-600 hover:ring hover:ring-amber-500"
-            />
+      <IconTooltip label={data ? "Edit Category" : undefined}>
+        <DialogTrigger
+          render={
+            data ? (
+              <Button
+                aria-label={`Edit ${data.name}`}
+                variant="ghost"
+                size="icon-sm"
+                className="rounded-md text-amber-500 hover:bg-amber-500/10 hover:text-amber-600 hover:ring hover:ring-amber-500"
+              />
+            ) : (
+              <Button className="rounded-md bg-amber-500 hover:bg-neutral-950 hover:text-amber-500 hover:ring hover:ring-amber-500" />
+            )
+          }
+        >
+          {data ? (
+            <Edit2 aria-hidden="true" />
           ) : (
-            <Button className="rounded-md bg-amber-500 hover:bg-neutral-950 hover:text-amber-500 hover:ring hover:ring-amber-500" />
-          )
-        }
-      >
-        {data ? (
-          <Edit2 aria-hidden="true" />
-        ) : (
-          <>
-            <Plus aria-hidden="true" /> Add
-          </>
-        )}
-      </DialogTrigger>
+            <>
+              <Plus aria-hidden="true" /> Add
+            </>
+          )}
+        </DialogTrigger>
+      </IconTooltip>
       <DialogContent
         className="border border-white bg-neutral-950"
         showCloseButton={false}
@@ -296,17 +299,25 @@ export function Form({ data, isCreating, isUpdating, submit }: FormProps) {
                         autoComplete="off"
                         placeholder="Icon(s)"
                       />
-                      <Button
-                        type="button"
-                        ref={emojiButtonRef}
-                        variant="outline"
-                        size="icon"
-                        className="border-input shrink-0 rounded-md bg-neutral-950 hover:bg-neutral-900 focus-visible:border-amber-500 focus-visible:ring-0 focus-visible:ring-amber-500"
-                        onClick={() => setShowEmojiPicker(!showEmojiPicker)}
-                        disabled={isCreating || isUpdating}
-                      >
-                        <Smile size={16} className="text-muted-foreground" />
-                      </Button>
+                      <IconTooltip label="Pick Emoji">
+                        <Button
+                          type="button"
+                          ref={emojiButtonRef}
+                          variant="outline"
+                          size="icon"
+                          aria-label="Pick emoji"
+                          className="border-input shrink-0 rounded-md bg-neutral-950 hover:bg-neutral-900 focus-visible:border-amber-500 focus-visible:ring-0 focus-visible:ring-amber-500 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:hover:bg-neutral-950"
+                          onClick={() => setShowEmojiPicker(!showEmojiPicker)}
+                          disabled={isCreating || isUpdating}
+                          focusableWhenDisabled
+                        >
+                          <Smile
+                            size={16}
+                            className="text-muted-foreground"
+                            aria-hidden="true"
+                          />
+                        </Button>
+                      </IconTooltip>
                     </div>
 
                     {showEmojiPicker && (
@@ -358,7 +369,7 @@ export function Form({ data, isCreating, isUpdating, submit }: FormProps) {
                     onClick={() => reset()}
                     className="flex items-center gap-1.5 rounded-md"
                   >
-                    <X className="size-4" />
+                    <X className="size-4" aria-hidden="true" />
                     Cancel
                   </Button>
                 }
@@ -368,8 +379,8 @@ export function Form({ data, isCreating, isUpdating, submit }: FormProps) {
                 disabled={isCreating || isUpdating}
                 className="flex items-center gap-1.5 rounded-md bg-neutral-950 text-amber-500 hover:bg-amber-500/10 hover:text-amber-600 hover:inset-ring hover:ring-amber-500"
               >
-                <Save className="size-4" />
-                Save
+                <Save className="size-4" aria-hidden="true" />
+                {isCreating || isUpdating ? "Saving…" : "Save"}
               </Button>
             </Field>
           </DialogFooter>
