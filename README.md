@@ -19,7 +19,7 @@ This section explains the technologies and physical layout of the wallet UI.
 - **Styling**: Styled with Tailwind CSS v4, utilizing `shadcn` tooling and `@base-ui/react` primitives
 - **State**: Uses `@tanstack/react-query` for asynchronous state management and `@tanstack/react-form` for complex form handling
 - **Data Grids**: Implements highly interactive, paginated financial tables using `@tanstack/react-table`
-- **Routing**: Client-side navigation handled by React Router v8
+- **Routing**: Client-side navigation handled by TanStack Router (file-based routes in `src/routes`)
 
 ### Project structure
 

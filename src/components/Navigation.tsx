@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router";
+import { Link, linkOptions, useLocation } from "@tanstack/react-router";
 
 import { ArrowLeftRight, LayoutDashboard, LogOut, Tag } from "lucide-react";
 
@@ -17,20 +17,14 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 
-type NavigationOption = {
-  title: string;
-  url: string;
-  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
-};
-
-const items: NavigationOption[] = [
-  { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
-  { title: "Transactions", url: "/transactions", icon: ArrowLeftRight },
-  { title: "Categories", url: "/categories", icon: Tag },
-];
+const items = linkOptions([
+  { title: "Dashboard", to: "/dashboard", icon: LayoutDashboard },
+  { title: "Transactions", to: "/transactions", icon: ArrowLeftRight },
+  { title: "Categories", to: "/categories", icon: Tag },
+]);
 
 export function Navigation() {
-  const { pathname } = useLocation();
+  const pathname = useLocation({ select: (location) => location.pathname });
   const { setOpenMobile } = useSidebar();
   const { logout, isPending } = useLogout();
 
@@ -47,18 +41,16 @@ export function Navigation() {
           <SidebarGroupContent>
             <SidebarMenu>
               {items.map((item) => (
-                <SidebarMenuItem key={item.url}>
+                <SidebarMenuItem key={item.to}>
                   <SidebarMenuButton
                     tooltip={item.title}
-                    isActive={pathname === item.url}
+                    isActive={pathname === item.to}
                     className="gap-4 text-base hover:bg-neutral-800"
                     render={
                       <Link
                         onClick={() => setOpenMobile(false)}
-                        to={item.url}
-                        aria-current={
-                          pathname === item.url ? "page" : undefined
-                        }
+                        to={item.to}
+                        aria-current={pathname === item.to ? "page" : undefined}
                       />
                     }
                   >
