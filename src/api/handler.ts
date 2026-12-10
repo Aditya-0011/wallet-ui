@@ -19,6 +19,7 @@ export type BlobResponse = {
 };
 
 export type RequestMeta = {
+  silent?: boolean;
   skipAuthErrorHandling?: boolean;
 };
 

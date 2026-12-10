@@ -122,3 +122,7 @@ export function recheckSession(): Promise<void> {
   update({ isVerifying: true });
   return verifySession();
 }
+
+export function isAdmin(identity: Identity | null): boolean {
+  return identity?.role === ROLE_ADMIN;
+}

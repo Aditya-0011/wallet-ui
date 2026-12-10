@@ -4,6 +4,8 @@ import { ArrowLeftRight, LayoutDashboard, LogOut, Tag } from "lucide-react";
 
 import { useLogout } from "@/hooks/use-logout";
 
+import { AppLinks } from "@/components/AppLinks";
+
 import {
   Sidebar,
   SidebarContent,
@@ -67,6 +69,7 @@ export function Navigation() {
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter className="bg-neutral-950">
+        <AppLinks accent="text-amber-500" />
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton

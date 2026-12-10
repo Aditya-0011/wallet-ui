@@ -34,6 +34,7 @@ function handleError(error: unknown, meta: RequestMeta | undefined) {
   ) {
     void recheckSession();
   }
+  if (meta?.silent) return;
   const message = describeError(error);
   toast.error(message, { id: message });
 }
