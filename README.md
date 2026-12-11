@@ -36,6 +36,7 @@ This section outlines the capabilities of the wallet UI.
 
 - **Performance**: Bootstrapped with Vite and React 19 Compiler plugins for rendering performance.
 - **Design**: Built using `@base-ui/react` and Tailwind CSS, with a dark-only theme.
+- **App links**: The sidebar's Apps section, above Logout, links to Console and every other app you can open. The list comes from the same Auth `/projects` call as Console's Apps page, so a new service appears without a code change. Non-admins see only active apps, and project icons are lucide icons loaded on demand.
 - **Reactive data**: Uses TanStack Query to provide caching, background data synchronization, and invalidation after mutations.
 - **Type-safe validation**: Form input is validated on the client with `zod` before it is sent. API responses are typed but not validated at runtime.
 - **Financial Precision**: Relies on `bignumber.js` to ensure zero floating-point precision loss when calculating and rendering transaction balances.
