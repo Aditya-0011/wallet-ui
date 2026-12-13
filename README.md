@@ -18,7 +18,7 @@ This section explains the technologies and physical layout of the wallet UI.
 - **Package manager**: Managed and executed using `bun`
 - **Styling**: Styled with Tailwind CSS v4, utilizing `shadcn` tooling and `@base-ui/react` primitives
 - **State**: Uses `@tanstack/react-query` for asynchronous state management and `@tanstack/react-form` for complex form handling
-- **Data Grids**: Implements highly interactive, paginated financial tables using `@tanstack/react-table`
+- **Data grids**: Implements highly interactive, paginated financial tables using `@tanstack/react-table`
 - **Routing**: Client-side navigation handled by TanStack Router (file-based routes in `src/routes`)
 
 ### Project structure
@@ -39,7 +39,7 @@ This section outlines the capabilities of the wallet UI.
 - **App links**: The sidebar's Apps section, above Logout, links to Console and every other app you can open. The list comes from the same Auth `/projects` call as Console's Apps page, so a new service appears without a code change. Non-admins see only active apps, and project icons are lucide icons loaded on demand.
 - **Reactive data**: Uses TanStack Query to provide caching, background data synchronization, and invalidation after mutations.
 - **Type-safe validation**: Form input is validated on the client with `zod` before it is sent. API responses are typed but not validated at runtime.
-- **Financial Precision**: Relies on `bignumber.js` to ensure zero floating-point precision loss when calculating and rendering transaction balances.
+- **Financial precision**: Relies on `bignumber.js` to ensure zero floating-point precision loss when calculating and rendering transaction balances.
 
 ## Platform routing
 
@@ -59,7 +59,7 @@ This section explains how to run the wallet UI locally.
 
 ### Configuration
 
-Copy `.env.sample` to `.env` and fill in these variables:
+Copy `.env.sample` to `.env` and fill in these variables. The build fails when a required one is missing or invalid.
 
 | Variable              | Description                               | Required |
 | :-------------------- | :---------------------------------------- | :------: |
