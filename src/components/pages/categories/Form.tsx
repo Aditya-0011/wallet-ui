@@ -44,11 +44,21 @@ import {
   type UpdateCategoryRequest,
 } from "@/lib/objects";
 import { useForm } from "@tanstack/react-form";
+import { defaultEmojiDataResolver, type EmojiDataResolver } from "frimousse";
 import { Edit2, Plus, Save, Smile, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 const SUPPORTED_EMOJI_VERSION = 13;
+const EMOJI_DATA_URL = "https://cdn.jsdelivr.net/npm/emojibase-data@17.0.0";
+
+const resolveSupportedEmojis: EmojiDataResolver = async (locale, options) => {
+  const data = await defaultEmojiDataResolver(locale, options);
+  return {
+    ...data,
+    emojis: data.emojis.filter(({ emoji }) => isValidCategoryIcon(emoji)),
+  };
+};
 
 type FormProps =
   | {
@@ -329,6 +339,8 @@ export function Form({ data, isCreating, isUpdating, submit }: FormProps) {
                           className="h-full w-full"
                           columns={13}
                           emojiVersion={SUPPORTED_EMOJI_VERSION}
+                          emojibaseUrl={EMOJI_DATA_URL}
+                          resolveEmojiData={resolveSupportedEmojis}
                           onEmojiSelect={(emojiData) => {
                             if (!isValidCategoryIcon(emojiData.emoji)) {
                               toast.error(

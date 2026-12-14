@@ -61,6 +61,7 @@ function EmojiPickerEmoji({
 }: EmojiPickerListEmojiProps) {
   return (
     <button
+      type="button"
       {...props}
       className={cn(
         "data-[active]:bg-accent flex size-7 items-center justify-center rounded-sm text-base",
