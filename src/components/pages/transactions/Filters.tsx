@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { ListFilter, RefreshCcw } from "lucide-react";
+import { RefreshCcw, Search } from "lucide-react";
 import { type DateRange } from "react-day-picker";
 
 import { DateRangePicker } from "@/components/pages/transactions/ui/DateRangePicker";
@@ -207,7 +207,7 @@ export function Filters({ filters, onApply, categories }: FiltersProps) {
           onClick={handleApply}
           className="flex h-9 w-full items-center gap-2 rounded-md bg-neutral-950 text-amber-500 hover:bg-amber-500/10 hover:text-amber-600 hover:inset-ring hover:ring-amber-500 xl:w-auto"
         >
-          <ListFilter data-icon="inline-start" aria-hidden="true" />
+          <Search data-icon="inline-start" aria-hidden="true" />
           Filter
         </Button>
       </div>
