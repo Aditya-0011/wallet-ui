@@ -153,7 +153,7 @@ function SortButton({
       }
     >
       <span>{label}</span>
-      <Icon className="ml-2 h-4 w-4" aria-hidden="true" />
+      <Icon className="ml-2 size-4" aria-hidden="true" />
     </Button>
   );
 }
@@ -231,7 +231,7 @@ const columns = helper.columns([
             <Button
               variant="ghost"
               size="icon"
-              className="text-muted-foreground hover:text-foreground h-7 w-7 transition-colors hover:bg-white/10"
+              className="text-muted-foreground hover:text-foreground size-7 transition-colors hover:bg-white/10"
               aria-label="Show updated date instead"
               onClick={() =>
                 table.setColumnVisibility((prev) => ({
@@ -272,7 +272,7 @@ const columns = helper.columns([
             <Button
               variant="ghost"
               size="icon"
-              className="h-7 w-7 text-amber-500/70 transition-colors hover:bg-white/10 hover:text-amber-500"
+              className="size-7 text-amber-500/70 transition-colors hover:bg-white/10 hover:text-amber-500"
               aria-label="Show created date instead"
               onClick={() =>
                 table.setColumnVisibility((prev) => ({

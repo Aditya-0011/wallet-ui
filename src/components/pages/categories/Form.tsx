@@ -336,7 +336,7 @@ export function Form({ data, isCreating, isUpdating, submit }: FormProps) {
                         className="animate-in fade-in-0 zoom-in-95 absolute top-full right-0 z-50 mt-2 h-75 w-full rounded-md border bg-neutral-950 shadow-md"
                       >
                         <EmojiPicker
-                          className="h-full w-full"
+                          className="size-full"
                           columns={13}
                           emojiVersion={SUPPORTED_EMOJI_VERSION}
                           emojibaseUrl={EMOJI_DATA_URL}

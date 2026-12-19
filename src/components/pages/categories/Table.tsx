@@ -328,13 +328,13 @@ const columns = helper.columns([
             onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
           >
             <span>Created</span>
-            <ArrowUpDown className="text-muted-foreground ml-1.5 h-3.5 w-3.5" />
+            <ArrowUpDown className="text-muted-foreground ml-1.5 size-3.5" />
           </Button>
           <IconTooltip label="Switch to Updated">
             <Button
               variant="ghost"
               size="icon"
-              className="text-muted-foreground hover:text-foreground h-7 w-7 transition-colors hover:bg-white/10"
+              className="text-muted-foreground hover:text-foreground size-7 transition-colors hover:bg-white/10"
               onClick={() =>
                 table.setColumnVisibility({ createdAt: false, updatedAt: true })
               }
@@ -368,13 +368,13 @@ const columns = helper.columns([
             onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
           >
             <span>Updated</span>
-            <ArrowUpDown className="ml-1.5 h-3.5 w-3.5 text-amber-500/70" />
+            <ArrowUpDown className="ml-1.5 size-3.5 text-amber-500/70" />
           </Button>
           <IconTooltip label="Switch to Created">
             <Button
               variant="ghost"
               size="icon"
-              className="h-7 w-7 text-amber-500 transition-colors hover:bg-white/10 hover:text-amber-400"
+              className="size-7 text-amber-500 transition-colors hover:bg-white/10 hover:text-amber-400"
               onClick={() =>
                 table.setColumnVisibility({ createdAt: true, updatedAt: false })
               }
