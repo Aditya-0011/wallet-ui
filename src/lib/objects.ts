@@ -174,8 +174,15 @@ export const TransactionSchema = z.object({
 });
 export type Transaction = z.infer<typeof TransactionSchema>;
 
+export const TransactionCursorSchema = z.object({
+  value: GrpcTimeSchema,
+  id: z.number(),
+});
+export type TransactionCursor = z.infer<typeof TransactionCursorSchema>;
+
 export const GetTransactionsResponseSchema = z.object({
   transactions: z.array(TransactionSchema),
+  next_cursor: TransactionCursorSchema.nullish(),
 });
 export type GetTransactionsResponse = z.infer<
   typeof GetTransactionsResponseSchema
@@ -248,6 +255,7 @@ export const GetTransactionsRequestSchema = z
     end_date: GrpcTimeSchema.optional(),
     sort_by: TransactionSortFieldSchema.optional(),
     sort_direction: SortDirectionSchema.optional(),
+    after: TransactionCursorSchema.optional(),
   })
   .refine(
     (x) => {

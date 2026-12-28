@@ -25,6 +25,7 @@ import {
   type GetTransactionsResponse,
   type SimpleResponse,
   type Transaction,
+  type TransactionCursor,
   type UpdateTransactionRequest,
 } from "@/lib/objects";
 
@@ -43,7 +44,7 @@ export default function Transactions() {
   const [filters, setFilters] =
     useState<GetTransactionsRequest>(initialFilters);
   const [localPageIndex, setLocalPageIndex] = useState(0);
-  const [lastPage, setLastPage] = useState<number | null>(null);
+  const [cursors, setCursors] = useState<TransactionCursor[]>([]);
   const [filtersKey, setFiltersKey] = useState(0);
 
   const {
@@ -82,10 +83,7 @@ export default function Transactions() {
     SimpleResponse
   >("wallet", "/transaction/add", false, {
     invalidateKey: INVALIDATE,
-    onSuccess: (data) => {
-      notifySuccess(data);
-      setLastPage(null);
-    },
+    onSuccess: notifySuccess,
   });
 
   const { submit: updateAsync, isPending: isUpdating } = useDataMutation<
@@ -118,14 +116,11 @@ export default function Transactions() {
   const hasTransactionsError =
     Boolean(transactionsError) && !noTransactions && !transactions;
 
-  if (noTransactions && filters.page > 1 && lastPage !== filters.page - 1) {
-    setLastPage(filters.page - 1);
-  }
-
   const categoryList = categories?.categories ?? EMPTY_CATEGORIES;
   const transactionList = noTransactions
     ? EMPTY_TRANSACTIONS
     : (transactions?.transactions ?? EMPTY_TRANSACTIONS);
+  const nextCursor = noTransactions ? null : transactions?.next_cursor;
 
   const pagination: TransactionsPagination = {
     backendPage: filters.page,
@@ -134,15 +129,27 @@ export default function Transactions() {
 
   const handlePaginationChange = (next: TransactionsPagination) => {
     setLocalPageIndex(next.pageIndex);
-    if (next.backendPage !== filters.page) {
-      setFilters((current) => ({ ...current, page: next.backendPage }));
-    }
+    if (next.backendPage === filters.page) return;
+
+    const known = cursors.slice(0, filters.page - 1);
+    if (next.backendPage > filters.page && nextCursor) known.push(nextCursor);
+    setCursors(known);
+    setFilters((current) => ({
+      ...current,
+      page: next.backendPage,
+      after: known[next.backendPage - 2],
+    }));
   };
 
   const handleFiltersChange = (next: GetTransactionsRequest) => {
-    setFilters({ ...next, limit: BACKEND_PAGE_SIZE, page: 1 });
+    setFilters({
+      ...next,
+      limit: BACKEND_PAGE_SIZE,
+      page: 1,
+      after: undefined,
+    });
     setLocalPageIndex(0);
-    setLastPage(null);
+    setCursors([]);
   };
 
   const handleSortChange = (sort: TransactionsSort) => {
@@ -208,10 +215,7 @@ export default function Transactions() {
           backendPageSize={BACKEND_PAGE_SIZE}
           pagination={pagination}
           onPaginationChange={handlePaginationChange}
-          hasMoreOnServer={
-            transactionList.length === BACKEND_PAGE_SIZE &&
-            lastPage !== filters.page
-          }
+          hasMoreOnServer={Boolean(nextCursor)}
           sort={{
             field: filters.sort_by ?? TransactionSortField.CreatedAt,
             direction: filters.sort_direction ?? SortDirection.Desc,

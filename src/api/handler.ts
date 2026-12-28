@@ -25,6 +25,8 @@ export type RequestMeta = {
 
 export const OFFLINE_MESSAGE =
   "You appear to be offline. Check your connection and try again.";
+export const INTERRUPTED_MESSAGE =
+  "The download was interrupted. Please try again.";
 export const RATE_LIMIT_MESSAGE = "Too many attempts, try again in a minute.";
 
 const MAX_RETRIES = 2;
@@ -129,6 +131,13 @@ export async function apiFetch<TResponse>(
   }
 
   if (kind === "blob") {
+    let fileData: Blob;
+    try {
+      fileData = await res.blob();
+    } catch (err: unknown) {
+      if (err instanceof DOMException && err.name === "AbortError") throw err;
+      throw new FetchError(INTERRUPTED_MESSAGE, res.status);
+    }
     const file: BlobResponse = {
       file_name:
         parseContentDispositionFilename(
@@ -136,7 +145,7 @@ export async function apiFetch<TResponse>(
         ) ?? "download",
       content_type:
         res.headers.get("Content-Type") || "application/octet-stream",
-      file_data: await res.blob(),
+      file_data: fileData,
     };
     return file as TResponse;
   }
